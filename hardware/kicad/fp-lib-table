@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "smart_shutter_lib") (type "KiCad") (uri "${KIPRJMOD}/smart_shutter_lib.pretty") (options "") (descr "Project footprints"))
+)

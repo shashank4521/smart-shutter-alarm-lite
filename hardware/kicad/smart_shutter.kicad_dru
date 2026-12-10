@@ -1,0 +1,14 @@
+(version 1)
+
+# The LIS3DH (U5, 0.5 mm pitch LGA) and the USB-C socket (J1) have pads closer
+# together than the 0.2 mm board default. JLCPCB's minimum is 0.127 mm, so allow
+# 0.15 mm between pads of these two parts only.
+(rule "fine_pitch_pad_spacing"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.Parent == 'U5' || A.Parent == 'J1')")
+	(constraint clearance (min 0.15mm)))
+
+# Tracks inside U5 and J1 may neck down so they fit between the pads.
+(rule "neck_down_at_fine_pitch_parts"
+	(condition "A.Type == 'Track' && (A.insideCourtyard('U5') || A.insideCourtyard('J1'))")
+	(constraint track_width (min 0.15mm) (opt 0.25mm))
+	(constraint clearance (min 0.15mm)))
