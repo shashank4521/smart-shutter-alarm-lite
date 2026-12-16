@@ -40,6 +40,8 @@ You can leave BT1 (battery holder) off the BOM and solder it by hand to save an 
 
 Do this in order, before fitting the cell, and stop at the first wrong reading.
 
+> **The board has no reverse-polarity protection.** Check the cell's + end against the mark every time. Fit J5 **or** SW3, not both: in parallel, either one can hold the input closed. If 3V3 reads 0 V after first inserting the cell, plug in USB once to wake the protection chip.
+
 | # | Setup | Measure | Expect |
 |---|---|---|---|
 | 1 | No power | CC1 → GND, CC2 → GND | 5.1 kΩ each |
