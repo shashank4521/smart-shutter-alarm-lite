@@ -7,6 +7,16 @@
 - `fabrication/`: Gerbers, BOM and CPL for JLCPCB. See [docs/build-and-test.md](../docs/build-and-test.md).
 - `schematic.pdf`: all 7 sheets.
 
+## Rev A changes
+
+Made after a design review, before any boards were ordered:
+
+- **Q3** (AO3400A) in the cell's minus lead, gate on VBAT: a reversed 18650 no longer shorts through the board.
+- **SW3** (on-board reed) has its own input, IO7, with **R42** (100 k) and **C26** (100 nF). It used to share the REED pin with J5, where a closed reed could hide a lifted shutter.
+- **TH1** is a leaded NTC bead beside the holder, bent onto the cell, so the charger's temperature window follows the cell instead of the board. It's hand-soldered and not in the JLCPCB BOM.
+
+ERC: one expected item (LIS3DH SDO tied to GND). DRC: 0 violations, 0 unconnected, matches the schematic.
+
 ## Schematic sheets
 
 1. USB-C input and charger

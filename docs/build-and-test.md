@@ -5,7 +5,7 @@
 Everything JLCPCB needs is in [`hardware/fabrication/`](../hardware/fabrication/):
 
 - `smart_shutter_GERBERS.zip`: 2 layers, 1.6 mm, HASL lead-free, any colour
-- `smart_shutter_BOM_JLCPCB.csv`: 67 parts, all with LCSC numbers
+- `smart_shutter_BOM_JLCPCB.csv`: 69 parts, all with LCSC numbers
 - `smart_shutter_CPL_JLCPCB.csv`: positions and rotations
 
 Choose Economic assembly, top side only. **Check the placement preview before paying.** Rotation offsets are already applied for the SOT-23 parts and the TP4056, but every polarised part should still be checked:
@@ -19,6 +19,7 @@ Choose Economic assembly, top side only. **Check the placement preview before pa
 | D2 | cathode band on the right |
 | LED1, LED2 / LED3 | cathode left / right |
 | BT1 | + end on the right |
+| Q3 (new in Rev A) | pin 1 bottom-left, single drain pin at the top |
 
 You can leave BT1 (battery holder) off the BOM and solder it by hand to save an extended-part fee.
 
@@ -29,7 +30,8 @@ You can leave BT1 (battery holder) off the BOM and solder it by hand to save an 
 | J3 | 2-pin screw terminal, 5.0 mm pitch (siren) |
 | J5 | 2-pin header (floor contact) |
 | J6 | 1×7 female header, 2.54 mm (receiver) |
-| SW3 | Reed switch, optional |
+| SW3 | Reed switch, optional (has its own input, IO7) |
+| TH1 | 10 k NTC bead, leaded (MF52, B3950 or B3435). Solder with long legs and bend the bead onto the cell; kapton tape holds it |
 | RX480E-4 + EV1527 keyfob | **Check the module's pin order against J6 before plugging in** |
 | 18650 cell | A genuine one, 2500–3000 mAh |
 | 12 V siren | 300 mA or less |
@@ -49,10 +51,16 @@ Do this in order, before fitting the cell, and stop at the first wrong reading.
 | 5 | Real cell + USB | red LED, then green | VBAT–B− 4.16–4.24 V when full |
 | 6 | Flash firmware over USB | LED3 | blinks |
 | 7 | I2C read | LIS3DH WHO_AM_I | 0x33 |
-| 8 | Floor contact, lid, keyfob | IO5, IO6, IO11–13 | change state |
+| 8 | Floor contact, on-board reed, lid, keyfob | IO5, IO7, IO6, IO11–13 | change state, each on its own pin |
 | 9 | SIREN_EN high, siren connected | V_SIREN | about 11.4 V, siren on, silent when low |
+| 10 | Bench supply 3.7 V, 200 mA limit, on the **holder pads** (+ and −) | VBAT to GND | within ~20 mV of the supply: Q3 is on |
+| 11 | Same, but supply leads **swapped** on the holder pads | supply current; 3V3 | under 1 mA; 0 V. This proves the reverse-cell protection without risking a real cell |
 
 Don't test the short-circuit protection with a real 18650. Use a current-limited bench supply.
+
+If 3V3 reads 0 V the first time a real cell goes in, the DW01A has probably latched in protection, which is common. Plug in USB once to release it.
+
+If neither charge LED lights with USB and a cell fitted, check TH1: with it missing or broken, the charger treats the cell as too cold and won't charge.
 
 ## 4. Enclosure
 
