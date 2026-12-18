@@ -1809,10 +1809,6 @@
 		(uuid "5f75bbea-0999-4d2a-8bcd-492d1da34081")
 	)
 	(no_connect
-		(at 116.84 91.44)
-		(uuid "6409ecde-2f35-409e-bc7c-6e51bb66b5d4")
-	)
-	(no_connect
 		(at 85.09 62.23)
 		(uuid "65733695-ec0c-48d8-9007-8613f10055c5")
 	)
@@ -4863,6 +4859,40 @@
 					(reference "#PWR024")
 					(unit 1)
 				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 91.44) (xy 113.03 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "beb476b0-110f-4604-8057-bbd4684df28b")
+	)
+	(global_label "REED_BOARD"
+		(shape input)
+		(at 113.03 91.44 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "11fe8b02-d0b8-40de-91bc-10d40504999f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 102.848 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
