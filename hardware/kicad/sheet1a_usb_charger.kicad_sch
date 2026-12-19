@@ -6055,7 +6055,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k NTC"
+		(property "Value" "10k NTC leaded B3950"
 			(at 226.06 136.8424 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6066,7 +6066,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical"
 			(at 222.25 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6088,7 +6088,7 @@
 				)
 			)
 		)
-		(property "Description" "Temperature dependent resistor, negative temperature coefficient"
+		(property "Description" "Leaded 10k NTC bead (MF52 type, B3950). Hand-solder; bend it so the bead touches the cell."
 			(at 222.25 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6099,7 +6099,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13564"
+		(property "LCSC" ""
 			(at 222.25 135.89 0)
 			(hide yes)
 			(show_name no)

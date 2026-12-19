@@ -643,6 +643,10 @@
       {
         "netclass": "USB",
         "pattern": "USB_DM"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*BT1_NEG"
       }
     ]
   },

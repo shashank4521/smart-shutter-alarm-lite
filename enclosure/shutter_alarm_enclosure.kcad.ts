@@ -46,9 +46,11 @@ for (const [cx, cy] of cols) lid = lid.union(box(col, col, lidT).translate(cx - 
 const lipO = box(L - 2 * wall - 0.4, W - 2 * wall - 0.4, 2.5).translate(wall + 0.2, wall + 0.2, -2);
 const lipI = box(L - 2 * wall - 3.4, W - 2 * wall - 3.4, 4).translate(wall + 1.7, wall + 1.7, -3);
 lid = lid.union(lipO.subtract(lipI));
-// tamper post: presses SW4 (top 1.5 mm above PCB) by 0.2 mm when the lid is closed
+// tamper post: presses SW4 (top 1.5 mm above PCB) by `preload` when the lid is closed.
+// Rev A: 0.4 mm (two 0.2 mm layers). 0.2 mm was a single print layer, too little margin.
+const preload = 0.4;
 const swX = bx(71), swY = by(33.5);
-const postBottom = zTop + 1.5 - 0.2 - H;   // relative to lid underside (lid sits at z = H)
+const postBottom = zTop + 1.5 - preload - H;   // relative to lid underside (lid sits at z = H)
 lid = lid.union(cylinder(-postBottom + 0.5, 2.5).translate(swX, swY, postBottom));
 for (const [cx, cy] of cols) lid = lid.subtract(cylinder(lidT + 2, 1.7).translate(cx, cy, -1));
 // LED windows for 3 mm light pipes: LED3 status, and a slot over LED1 + LED2 (charging / full)

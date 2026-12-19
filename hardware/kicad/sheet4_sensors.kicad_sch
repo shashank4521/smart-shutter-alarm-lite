@@ -1572,12 +1572,6 @@
 		(uuid "2a01a73a-98d8-4cb8-a5c7-57815f05d8d6")
 	)
 	(junction
-		(at 195.58 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5e132672-9f1d-49ee-9c05-3ccea924f0ec")
-	)
-	(junction
 		(at 57.15 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1658,16 +1652,6 @@
 			(type default)
 		)
 		(uuid "12d8a96d-c7e5-4403-bfea-b5f84aee686f")
-	)
-	(wire
-		(pts
-			(xy 190.5 80.01) (xy 195.58 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ba3029d-3b5f-40ea-aafc-6880b6b288ac")
 	)
 	(wire
 		(pts
@@ -1968,16 +1952,6 @@
 			(type default)
 		)
 		(uuid "a239a327-dbad-4db2-8445-27f42dbb26f0")
-	)
-	(wire
-		(pts
-			(xy 165.1 80.01) (xy 180.34 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b1c46c98-5541-4964-a208-996dd31994fe")
 	)
 	(wire
 		(pts
@@ -2403,7 +2377,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Reed")
-		(at 185.42 80.01 0)
+		(at 233.68 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2414,7 +2388,7 @@
 		(fields_autoplaced yes)
 		(uuid "0058c97d-8d74-4f0f-8d78-7226d852ecd5")
 		(property "Reference" "SW3"
-			(at 185.42 73.66 0)
+			(at 233.68 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2424,7 +2398,7 @@
 			)
 		)
 		(property "Value" "Reed NO (optional)"
-			(at 185.42 76.2 0)
+			(at 233.68 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2434,7 +2408,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal"
-			(at 185.42 80.01 0)
+			(at 233.68 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2445,7 +2419,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 80.01 0)
+			(at 233.68 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2456,7 +2430,7 @@
 			)
 		)
 		(property "Description" "reed switch"
-			(at 185.42 80.01 0)
+			(at 233.68 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2493,23 +2467,25 @@
 		(dnp no)
 		(uuid "0313fcf3-7ae1-47a0-aaae-66dc38235f2b")
 		(property "Reference" "C24"
-			(at 204.978 84.328 90)
+			(at 203.2 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "100n"
-			(at 205.232 81.28 90)
+			(at 203.2 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -2573,7 +2549,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 165.1 80.01 270)
+		(at 223.52 80.01 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2584,7 +2560,7 @@
 		(fields_autoplaced yes)
 		(uuid "0efa1c7e-1578-4390-ac5a-28ae836ff45b")
 		(property "Reference" "#PWR038"
-			(at 158.75 80.01 0)
+			(at 217.17 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2595,7 +2571,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 161.29 80.0099 90)
+			(at 219.71 80.0099 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2606,7 +2582,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 165.1 80.01 0)
+			(at 223.52 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2617,7 +2593,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 80.01 0)
+			(at 223.52 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2628,7 +2604,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 165.1 80.01 0)
+			(at 223.52 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4348,5 +4324,409 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 241.3 72.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9ab5c470-e811-4370-a2f1-bee2f1bc7bc5")
+		(property "Reference" "R42"
+			(at 243.84 71.1199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 243.84 73.6599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 239.522 72.39 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 241.3 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 241.3 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 241.3 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1d2461f5-b67f-41b0-96b0-ba191181fe62")
+		)
+		(pin "1"
+			(uuid "b1b16c5a-63eb-4cf3-a077-e5261ae48be4")
+		)
+		(instances
+			(project "smart_shutter"
+				(path "/28f81f24-db64-4de9-9631-a3c828f687f3/9c580052-87e6-4534-865e-937451353fa9"
+					(reference "R42")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 246.38 83.82 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2686917f-becb-4b3c-a678-2811b35dbbb5")
+		(property "Reference" "C26"
+			(at 248.92 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100n"
+			(at 248.92 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 245.415 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 246.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 246.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d0f5982-8c88-4743-882e-70ecd1284fd2")
+		)
+		(pin "2"
+			(uuid "11440635-03d3-4118-992e-ce2c55637721")
+		)
+		(instances
+			(project "smart_shutter"
+				(path "/28f81f24-db64-4de9-9631-a3c828f687f3/9c580052-87e6-4534-865e-937451353fa9"
+					(reference "C26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 246.38 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a0be614d-e399-499a-a60f-d9590b8ffe9e")
+		(property "Reference" "#PWR054"
+			(at 246.38 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 246.38 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 246.38 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0055e989-d332-4cc8-83c2-230fc58dbad7")
+		)
+		(instances
+			(project "smart_shutter"
+				(path "/28f81f24-db64-4de9-9631-a3c828f687f3/9c580052-87e6-4534-865e-937451353fa9"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "3V3"
+		(shape input)
+		(at 241.3 63.5 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "49155ccb-6605-48b3-b5ab-13b9640ef50a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 241.3 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "REED_BOARD"
+		(shape input)
+		(at 251.46 80.01 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "984e7045-d677-4e95-8c5c-a61e3d5100bc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 259.283 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 80.01) (xy 228.6 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b23b5e42-328c-49ea-8984-6192a579d1d4")
+	)
+	(wire
+		(pts
+			(xy 238.76 80.01) (xy 241.3 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc49313a-64b6-4efa-90f4-b6fc5d8f8a21")
+	)
+	(wire
+		(pts
+			(xy 241.3 80.01) (xy 246.38 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92a372b9-17f9-4d2f-92ca-c35b92537b47")
+	)
+	(wire
+		(pts
+			(xy 246.38 80.01) (xy 251.46 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f8cf387-e6ea-45bd-8d24-a5722c2d1b5b")
+	)
+	(wire
+		(pts
+			(xy 241.3 76.2) (xy 241.3 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8a56687-0141-480e-a709-113fabee447f")
+	)
+	(wire
+		(pts
+			(xy 241.3 63.5) (xy 241.3 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23cb1e5b-7aa5-4f4e-b301-1fc248e824c8")
+	)
+	(wire
+		(pts
+			(xy 246.38 87.63) (xy 246.38 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ebccdfa-709c-4a41-b036-b641b6fdcb65")
+	)
+	(junction
+		(at 241.3 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "50602395-a966-409f-9f00-baabf88fff8c")
+	)
+	(junction
+		(at 246.38 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7a49bc84-41f1-4965-8b9e-1be222098596")
+	)
+	(text "Rev A: SW3 (optional on-board reed) now has\nits own input, REED_BOARD = IO7. Before, it sat\nin parallel with the floor contact J5, so a closed\nSW3 could hide a lifted shutter."
+		(exclude_from_sim no)
+		(at 220.98 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a655a729-71c1-4221-862e-396df3a518b9")
 	)
 )
