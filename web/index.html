@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard and simulated demo for a battery-backed alarm for rolling shop shutters.">
+<title>Smart Shutter Alarm dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Smart Shutter Alarm Lite</h1>
+  <a href="https://github.com/shashank4521/smart-shutter-alarm-lite">Source on GitHub</a>
+</header>
+<p class="lead">A battery-backed siren for rolling shop shutters, armed from a keyfob. The demo is simulated, and the board has not been made or tested yet.</p>
+
+<main>
+  <section class="scene" id="stateCard" data-state="disarmed" data-reed="0" data-tamper="0" data-acc="0" data-siren="0">
+    <div class="status">
+      <strong id="state" role="status">Disarmed</strong>
+      <span id="source">Demo, seen from inside the shop</span>
+    </div>
+    <svg viewBox="0 0 480 320" role="img" aria-labelledby="sceneTitle">
+      <title id="sceneTitle">A shop shutter with the alarm box beside its guide channel</title>
+      <defs><clipPath id="opening"><rect x="40" y="56" width="288" height="232"/></clipPath></defs>
+      <rect class="night" x="40" y="56" width="288" height="232"/>
+      <g clip-path="url(#opening)">
+        <g class="shutter"><g class="shake">
+          <rect class="steel" x="40" y="56" width="288" height="232"/>
+          <path class="slats" d="M40 76H328M40 96H328M40 116H328M40 136H328M40 156H328M40 176H328M40 196H328M40 216H328M40 236H328M40 256H328"/>
+          <rect class="bottom" x="40" y="272" width="288" height="16"/>
+          <rect class="lock" x="172" y="246" width="24" height="20" rx="4"/>
+        </g></g>
+      </g>
+      <path class="frame" d="M32 56V292M336 56V292"/>
+      <rect class="drum" x="24" y="24" width="320" height="32" rx="8"/>
+      <path class="floor" d="M16 292H464"/>
+      <rect class="contact" x="56" y="292" width="40" height="8" rx="2"/>
+      <g class="box">
+        <rect class="case" x="368" y="160" width="80" height="56" rx="8"/>
+        <rect class="lid" x="368" y="160" width="80" height="12" rx="4"/>
+        <circle class="led" cx="384" cy="196" r="5"/>
+        <path class="wire" d="M408 160V112"/>
+      </g>
+      <g class="siren">
+        <path class="horn" d="M396 96h24l12 16h-48z"/>
+        <path class="waves" d="M376 84q-12 16 0 32M440 84q12 16 0 32M360 74q-22 26 0 52M456 74q18 26 0 52"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="controls" aria-label="Demo controls">
+    <h2>Keyfob</h2>
+    <div class="buttons">
+      <button data-demo="arm">Arm</button>
+      <button data-demo="disarm">Disarm</button>
+      <button data-demo="panic">Panic</button>
+    </div>
+    <h2>Try a break-in</h2>
+    <div class="buttons">
+      <button data-demo="shutter_open">Lift shutter</button>
+      <button data-demo="impact">Hit the lock</button>
+      <button data-demo="tamper">Open box</button>
+    </div>
+    <dl>
+      <div><dt>Floor contact</dt><dd id="reed">closed</dd></div>
+      <div><dt>Accelerometer</dt><dd id="acc">quiet</dd></div>
+      <div><dt>Lid switch</dt><dd id="tamper">closed</dd></div>
+      <div><dt>Siren</dt><dd id="siren">off</dd></div>
+      <div><dt>Cell</dt><dd id="vbat">3.95 V</dd></div>
+    </dl>
+    <button id="connect" class="primary">Connect board over USB</button>
+    <p class="hint" id="serialHint"></p>
+  </section>
+
+  <section class="power">
+    <h2>Battery life</h2>
+    <p><strong id="days"></strong> on standby, estimated</p>
+    <svg id="budget" viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="Share of standby current taken by the receiver"><rect class="rest" width="100" height="4"/><rect id="rxShare" height="4"/></svg>
+    <p class="hint" id="shareText"></p>
+    <label>Cell capacity <output id="capOut"></output>
+      <input id="cap" type="range" min="1500" max="3500" step="100" value="2500"></label>
+    <label>Receiver current <output id="rxOut"></output>
+      <input id="rx" type="range" min="0.2" max="8" step="0.1" value="5"></label>
+  </section>
+
+  <section class="record">
+    <h2>Cell voltage, last minute</h2>
+    <svg id="chart" viewBox="0 0 320 112" role="img" aria-label="Cell voltage over the last minute">
+      <path class="grid" d="M32 8H316M32 52H316M32 96H316"/>
+      <g class="ticks"><text x="0" y="11">4.2 V</text><text x="0" y="55">3.6 V</text><text x="0" y="99">3.0 V</text></g>
+      <polyline id="line"/>
+    </svg>
+    <h2>Events</h2>
+    <ol id="log" aria-live="polite"></ol>
+    <p class="hint" id="empty">Press Arm, then try a break-in</p>
+  </section>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

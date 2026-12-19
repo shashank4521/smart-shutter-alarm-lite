@@ -1,5 +1,9 @@
 # Smart Shutter Alarm (Lite)
 
+[![Verify](https://github.com/shashank4521/smart-shutter-alarm-lite/actions/workflows/verify.yml/badge.svg)](https://github.com/shashank4521/smart-shutter-alarm-lite/actions/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Status](https://img.shields.io/badge/Rev%20A-not%20yet%20fabricated-orange)
+
 A small battery-backed alarm for rolling shutters, the kind you see on almost every shop front in India. It sits inside the shop next to the shutter's guide channel and sounds a 12 V siren if someone lifts the shutter, attacks the lock, or opens the alarm box. You arm and disarm it with a 433 MHz keyfob. It keeps working through power cuts.
 
 ![PCB 3D view](images/pcb-3d-angle.png)
@@ -17,6 +21,29 @@ Shutter break-ins usually happen at night, often during a power cut, and most sm
 - **Box opened:** a tamper switch under the lid triggers the alarm.
 - **Power cut:** the board always runs from the cell, so nothing changes when mains goes off. USB-C only charges it.
 - **Keyfob:** ARM, DISARM and PANIC buttons, received by a plug-in RX480E module.
+
+## Try the dashboard
+
+![The dashboard in its alarm state, with the shutter lifted and the siren sounding](images/dashboard.jpg)
+
+[`web/`](web/) is a single page with no dependencies. The demo lets you arm the alarm from a keyfob and try a break-in. Once firmware follows the [serial protocol](docs/interface-protocol.md), the same page reads a real board over USB in Chrome or Edge.
+
+```
+python -m http.server 8000 --directory web
+```
+
+Then open <http://localhost:8000>.
+
+## What has been checked
+
+Nothing has been measured on hardware yet. A script compares the BOM, placement file, netlist, Gerbers, enclosure and the figures in these docs, and all 32 checks pass:
+
+```
+python verification/verify.py
+node --test web/core.test.js
+```
+
+It does not replace KiCad's ERC and DRC. The [design review](verification/REPORT.md) lists what is still open. Read its first finding before fitting a cell, because the board has no protection against a reversed one. [Metrics](docs/metrics.md) has the targets and how each will be measured.
 
 ## How it works
 
@@ -73,7 +100,9 @@ hardware/
   fabrication/      Gerbers, BOM and placement file for JLCPCB
   schematic.pdf     Full schematic, 7 pages
 enclosure/          Printable base + lid (STL) and the parametric source
-docs/               How it works, and how to build and test one
+docs/               How it works, build and test, metrics, serial protocol
+verification/       Automated checks and the design review
+web/                USB dashboard and demo
 images/             Renders and diagrams used in these docs
 ```
 
@@ -86,6 +115,13 @@ See [docs/build-and-test.md](docs/build-and-test.md). In short: order the board 
 - **Rev A.** The design passes ERC and DRC, and the PCB matches the schematic. **It has not been fabricated or tested yet**, so treat it as untested hardware.
 - Firmware isn't in this repo yet.
 - Known limitation: EV1527 keyfobs send a fixed code, so a code grabber could replay DISARM. That's normal for alarms in this class, but it's the weakest point of the design.
+
+## Team
+
+- [@shashank4521](https://github.com/shashank4521): hardware and embedded
+- [@JeyaVardhan-L](https://github.com/JeyaVardhan-L): verification, metrics, interface and presentation
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

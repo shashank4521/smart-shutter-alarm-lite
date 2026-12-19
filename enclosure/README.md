@@ -6,7 +6,7 @@
 | `shutter_alarm_lid.stl` | Lid, already flipped (outer face down, tamper post up) |
 | `shutter_alarm_enclosure.kcad.ts` | Parametric source (kernelCAD). All dimensions are at the top of the file |
 
-**Size:** 97 × 63 × 32 mm plus a 2.5 mm lid, 121.5 mm wide with the mounting ears. There's 23 mm of clear height above the PCB, enough for the 18650 and the upright RX480E.
+**Size:** 109 × 75 × 32 mm plus a 2.5 mm lid, 121.5 mm wide with the mounting ears (the body between the screw columns is 97 × 63 mm). There's 23 mm of clear height above the PCB, enough for the 18650 and the upright RX480E.
 
 **Openings:**
 - **Front:** USB-C cut-out sized for a normal cable plug.
